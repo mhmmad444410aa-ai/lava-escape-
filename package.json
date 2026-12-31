@@ -1,0 +1,16 @@
+{
+  "name": "lava-escape",
+  "version": "1.0.0",
+  "private": true,
+  "dependencies": {
+    "@capacitor/core": "^6",
+    "@capacitor/android": "^6"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^6"
+  },
+  "scripts": {
+    "capacitor:sync:after": "node apply-icons.js",
+    "icons": "node apply-icons.js"
+  }
+}

@@ -1,0 +1,10 @@
+node_modules/
+.gradle/
+*.jks
+*.keystore
+*.p12
+*.pass
+local.properties
+.env*
+*.apk
+*.aab

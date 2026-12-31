@@ -1,11 +1,1 @@
-{
-  "name": "الهروب من الحمم",
-  "lang": "ar",
-  "dir": "rtl",
-  "start_url": "./",
-  "display": "standalone",
-  "icons": [
-    {"src":"icon-192.png","sizes":"192x192","type":"image/png"},
-    {"src":"icon-512.png","sizes":"512x512","type":"image/png"}
-  ]
-}
+{"name":"Lava Escape","start_url":"./www/","display":"standalone","icons":[{"src":"www/icons/192.png","sizes":"192x192","type":"image/png"},{"src":"www/icons/512.png","sizes":"512x512","type":"image/png"}]}
