@@ -1,0 +1,8 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:orientation="vertical" android:background="#140a0c" android:fitsSystemWindows="true">
+    <FrameLayout android:id="@+id/ad_slot" android:layout_width="match_parent"
+        android:layout_height="wrap_content" android:paddingBottom="12dp" android:visibility="gone"/>
+    <com.getcapacitor.CapacitorWebView android:id="@+id/webview"
+        android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1"/>
+</LinearLayout>

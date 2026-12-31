@@ -27,7 +27,7 @@ jobs:
           npx --no-install cap sync android
           npm run icons
           cd android
-          sed -i 's/applicationId "com.example.lavaescape"/applicationId "com.mhmmad444410aa.lavaescape"/;s/versionCode 1$/versionCode 3/;s/versionName "1.0"/versionName "2.0"/' app/build.gradle
+          sed -i 's/applicationId "com.example.lavaescape"/applicationId "com.mhmmad444410aa.lavaescape"/;s/versionCode 1$/versionCode 4/;s/versionName "1.0"/versionName "2.1"/' app/build.gradle
           sed -i 's/SdkVersion = 34/SdkVersion = 35/g' variables.gradle
           sed -i 's/gradle:8.2.1/gradle:8.7.3/' build.gradle
           sed -i 's/gradle-8.2.1-all/gradle-8.9-bin/' gradle/wrapper/gradle-wrapper.properties

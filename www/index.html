@@ -131,10 +131,16 @@ btn(has?tr(look===sel?'selected':'select'):tr('buy')+' '+coin+' '+price[look],()
 if(v==='levels'){const a=[];for(let i=pageNo*20+1;i<=pageNo*20+20;i++)a.push(btn(i>open_?lock:i+(stars[i]?'<small>'+'★'.repeat(stars[i])+'</small>':''),()=>{if(i<=open_){level=i;play()}},'card'+(i===level?' sel':'')));
 a.push(btn('‹',()=>{pageNo=(pageNo+5)%6;go('levels')},'half'),btn('›',()=>{pageNo=(pageNo+1)%6;go('levels')},'half'));a.push(btn('👹 BOSS',()=>{level=10;play()}));fill('main',a)}
 if(v==='set')fill('main',[btn('<i class="ic i-snd"></i> '+tr('sound')+': '+tr(muted?'off':'on'),()=>{muted=!muted;go('set')}),...Object.keys(langs).map(k=>btn(langs[k],()=>{lang=k;save();go('set')},k===lang?'sel':'')),Object.assign(document.createElement('div'),{id:'credit',textContent:'Coin model: Poly by Google (CC BY 3.0)'})])}
+let adPending=false;
+function finishRoundAd(){
+  if(!adPending || paused) return;
+  adPending=false;
+  window.Capacitor?.Plugins?.RaceAds?.roundEnded()?.catch(()=>{});
+}
 function end(kind,title,text,label,fn){result=kind;go('result');$('main').className=kind;const h=document.createElement('h2'),q=document.createElement('p');h.textContent=title;q.textContent=text;
 fill('main',[h,q,btn(label,fn,'big'),btn(tr('levels'),()=>{pageNo=(level-1)/20|0;go('levels')}),btn(tr('home'),()=>{paused=false;go('home')})])}
-function play(){try{ac=ac||new(window.AudioContext||window.webkitAudioContext)()}catch(e){}paused=false;reset();car.visible=true;on=true;go('play')}
-function win(){on=false;tick(2);const bonus=20+level*2,st=1+(got>=goal/60)+(got>=goal/30);stars[level]=Math.max(st,stars[level]||0);try{localStorage.setItem('stars',JSON.stringify(stars))}catch(x){}wallet+=bonus;if(level===open_&&open_<120)open_++;level=Math.min(120,level+1,open_);save();beep(880,.5,'sine');end('win',tr('win'),'★'.repeat(st)+' · '+tr('reward')+': +'+bonus,tr('next'),play)}
+function play(){adPending=true;try{ac=ac||new(window.AudioContext||window.webkitAudioContext)()}catch(e){}paused=false;reset();car.visible=true;on=true;go('play')}
+function win(){on=false;tick(2);const bonus=20+level*2,st=1+(got>=goal/60)+(got>=goal/30);stars[level]=Math.max(st,stars[level]||0);try{localStorage.setItem('stars',JSON.stringify(stars))}catch(x){}wallet+=bonus;if(level===open_&&open_<120)open_++;level=Math.min(120,level+1,open_);save();beep(880,.5,'sine');end('win',tr('win'),'★'.repeat(st)+' · '+tr('reward')+': +'+bonus,tr('next'),play);finishRoundAd()}
 let threat=0,mag=0,stars={};try{stars=JSON.parse(localStorage.getItem('stars'))||{}}catch(x){}
 const magnet=new T.Mesh(new T.TorusGeometry(.6,.2,8,16,Math.PI*1.4),new T.MeshBasicMaterial({color:0xff33aa}));scene.add(magnet);
 const monster=new T.Group();scene.add(monster);{const m=new T.Mesh(new T.IcosahedronGeometry(1.5,1),new T.MeshBasicMaterial({color:0xff4a00}));monster.add(m);for(const x of[-.55,.55]){box(.4,.3,.3,0xffff66,x,.8,-1.2,monster).material.emissive.set(0xffff00);box(.25,1.1,.25,0x220800,x*2,1.5,0,monster)}}
@@ -260,7 +266,7 @@ addEventListener('keydown',e=>{if(e.key==='ArrowLeft')move(-1);if(e.key==='Arrow
 let sx=null;r.domElement.addEventListener('pointerdown',e=>{sx=e.clientX});
 addEventListener('pointerup',e=>{if(sx===null)return;const d=e.clientX-sx;move((Math.abs(d)>30?d>0:e.clientX>innerWidth/2)?1:-1);sx=null});
 addEventListener('pointercancel',()=>sx=null);
-function over(){on=false;bang();boom();car.visible=false;beep(70,.6,'sawtooth');end('lose',tr('lose'),tr('score')+': '+(score|0),tr('retry'),play)}
+function over(){on=false;bang();boom();car.visible=false;beep(70,.6,'sawtooth');end('lose',tr('lose'),tr('score')+': '+(score|0),tr('retry'),play);finishRoundAd()}
 function loop(t){
 const dt=Math.min((t-last)/1000,.05)||0;last=t;
 if(on){speed+=dt*.5;score+=dt*10;
